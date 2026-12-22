@@ -4,7 +4,11 @@
 ## Docs: https://gohugo.io/hugo-modules/
 ############################
 
-imports:
-  - path: github.com/HugoBlox/hugo-blox-builder/modules/blox-plugin-decap-cms
-  - path: github.com/HugoBlox/hugo-blox-builder/modules/blox-plugin-netlify
-  - path: github.com/HugoBlox/hugo-blox-builder/modules/blox-bootstrap/v5
+# The shop has its own layouts and needs none of these. They belong to the
+# research-group demo in `content/`; to bring that back, restore these imports,
+# and undo the `contentDir`, `disableKinds` and `outputs` edits in hugo.yaml.
+#
+# imports:
+#   - path: github.com/HugoBlox/hugo-blox-builder/modules/blox-plugin-decap-cms
+#   - path: github.com/HugoBlox/hugo-blox-builder/modules/blox-plugin-netlify
+#   - path: github.com/HugoBlox/hugo-blox-builder/modules/blox-bootstrap/v5

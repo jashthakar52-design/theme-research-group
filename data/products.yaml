@@ -1,0 +1,100 @@
+# Your products, in the order they appear.
+#
+# These six are SAMPLES. Replace the names, prices, words and specs with your
+# own before you go live.
+#
+#   id       short, no spaces, never reused
+#   name     3 to 5 letters looks best, it fills the whole wall
+#   shape    which 3D model to use:
+#            wand, bullet, curve, ring, bottle, candle, pebble, plug
+#   price    a plain number, no symbol or commas
+#   details  up to three short facts
+#   rhythms  vibration patterns in milliseconds: on, off, on, off...
+#            Leave out for anything that doesn't buzz.
+#   colours  the first one is shown by default.
+#            body = the product, wall = background, word = the giant name,
+#            ink = small text (must be easy to read on the wall)
+
+- id: hum
+  name: Hum
+  kind: Wand massager
+  shape: wand
+  price: 4499
+  text: A big soft head on a long neck. Made for sore shoulders, and everywhere below them.
+  details: [Silicone head, USB-C charging, Splashproof]
+  rhythms:
+    - { name: Steady, beat: [900, 100] }
+    - { name: Heartbeat, beat: [110, 130, 170, 620] }
+    - { name: Climb, beat: [60, 260, 90, 220, 130, 180, 190, 130, 280, 90, 620, 500] }
+  colours:
+    - { name: Tangerine, body: "#ff4d12", wall: "#ffb071", word: "#ff8a3d", ink: "#4d1500" }
+    - { name: Bone, body: "#f3e6d6", wall: "#e0703a", word: "#c2531f", ink: "#2e0f00" }
+    - { name: Ink, body: "#1c1a3a", wall: "#8f9bff", word: "#6f7cf0", ink: "#0d0b2b" }
+
+- id: pip
+  name: Pip
+  kind: Bullet vibrator
+  shape: bullet
+  price: 1999
+  text: Small enough to lose in a handbag. You'll go looking for it.
+  details: [Metal body, USB-C charging, Waterproof]
+  rhythms:
+    - { name: Steady, beat: [900, 100] }
+    - { name: Flutter, beat: [50, 50, 50, 50, 50, 50, 50, 350] }
+    - { name: Tease, beat: [60, 940, 60, 440, 60, 190, 420, 600] }
+  colours:
+    - { name: Lilac chrome, body: "#c9b2ff", wall: "#cdb9ff", word: "#a98bff", ink: "#24105c" }
+    - { name: Rose gold, body: "#ffb59a", wall: "#ffc9c2", word: "#ff9f95", ink: "#5a1410" }
+    - { name: Silver, body: "#dfe5ea", wall: "#1f2a44", word: "#33446e", ink: "#e6edff" }
+
+- id: arc
+  name: Arc
+  kind: Curved vibrator
+  shape: curve
+  price: 3499
+  text: Bends where you do. Hold the wide end and let the curve do the finding.
+  details: [Silicone, USB-C charging, Waterproof]
+  rhythms:
+    - { name: Steady, beat: [900, 100] }
+    - { name: Wave, beat: [80, 160, 160, 120, 320, 80, 160, 120, 80, 420] }
+    - { name: Knock, beat: [140, 90, 140, 700] }
+  colours:
+    - { name: Pistachio, body: "#b5e08a", wall: "#0f5a43", word: "#1a7a5b", ink: "#e4ffd9" }
+    - { name: Hot pink, body: "#ff2f7e", wall: "#ffc2d6", word: "#ff94b8", ink: "#570024" }
+    - { name: Plum, body: "#5a1246", wall: "#e59ad0", word: "#d277ba", ink: "#33042a" }
+
+- id: hoop
+  name: Hoop
+  kind: Couples' ring
+  shape: ring
+  price: 1799
+  text: One of you wears it. Both of you feel it.
+  details: [Stretchy silicone, USB-C charging, Waterproof]
+  rhythms:
+    - { name: Steady, beat: [900, 100] }
+    - { name: Two-step, beat: [120, 120, 320, 440] }
+    - { name: Climb, beat: [60, 260, 90, 220, 130, 180, 190, 130, 280, 90, 620, 500] }
+  colours:
+    - { name: Cobalt, body: "#1f35ff", wall: "#ffd23f", word: "#ffb800", ink: "#101a66" }
+    - { name: Tomato, body: "#ff3418", wall: "#bfe3d0", word: "#93cfb2", ink: "#0b3a28" }
+    - { name: Black, body: "#17151a", wall: "#ff5a47", word: "#f03a26", ink: "#2b0300" }
+
+- id: slip
+  name: Slip
+  kind: Water-based lube
+  shape: bottle
+  price: 599
+  text: Water-based, so it gets along with silicone toys and condoms. Rinses straight off.
+  details: [100 ml, No scent, Condom-safe]
+  colours:
+    - { name: Clear, body: "#9fe3ff", wall: "#a6dcf5", word: "#2f7fd6", ink: "#062f55" }
+
+- id: drip
+  name: Drip
+  kind: Massage candle
+  shape: candle
+  price: 999
+  text: Melts into warm massage oil. Blow it out, test a drop on your wrist, then pour.
+  details: [120 g, Burns about 25 hours, Not for use with latex]
+  colours:
+    - { name: Fig, body: "#8f1540", wall: "#2a0a24", word: "#661c58", ink: "#ffd9b8" }

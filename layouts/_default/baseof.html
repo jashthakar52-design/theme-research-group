@@ -1,0 +1,10 @@
+{{- $shop := site.Data.shop -}}
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode | default "en" }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body style="{{ partial "world.html" (index $shop.hero.words 0) }}">
+  {{ block "main" . }}{{ end }}
+</body>
+</html>

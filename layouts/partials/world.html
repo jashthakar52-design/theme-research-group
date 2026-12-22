@@ -1,0 +1,3 @@
+{{- /* The colours of one "world" as CSS variables. */ -}}
+{{- $body := .body | default .word -}}
+{{- return (printf "--wall:%s;--word:%s;--ink:%s;--body:%s" .wall .word .ink $body | safeCSS) -}}

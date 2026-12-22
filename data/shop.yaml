@@ -1,0 +1,102 @@
+# Everything about the shop except the products, which are in products.yaml.
+
+name: Oomph
+# What Google and browser tabs show.
+title: Oomph | Toys, rings, lube and candles for grown-ups
+description: Toys, rings, lube and candles for grown-ups. Sent in a plain box.
+
+# HOW ORDERS REACH YOU
+# The order button opens a ready-written email to this address. Leave it empty
+# and customers can fill a bag but can't send it.
+#
+# There's no WhatsApp button on purpose. WhatsApp's business policy bans adult
+# products and can close the account of a shop that sells them.
+orders:
+  email: ""  # Example: "orders@yourshop.com"
+
+currency:
+  symbol: "₹"
+  locale: en-IN  # how thousands are grouped: en-IN, en-US, en-GB...
+
+# Set to true to add the "adult" label that Google SafeSearch and parental
+# filters read. Google asks for it only on sexually explicit pages, and it hides
+# the site from anyone searching with SafeSearch on. Turn it on if you add
+# explicit photos.
+adult_rating_tag: false
+
+gate:
+  question: Are you over 18?
+  "yes": "Yes, let me in"
+  "no": "No"  # keep the quotes, or this turns into the word "false"
+  refused: Come back when you are. We'll still be here.
+  undo: I pressed the wrong one
+
+hero:
+  lede: Toys, rings, lube and candles for grown-ups. Sent in a plain box.
+  button: Shop them all
+  # What the wall says. It starts on the first and moves on each time someone
+  # pokes the peach.
+  words:
+    - text: Go on, touch it.
+      wall: "#f7a8b8"
+      word: "#b8001f"
+      ink: "#4d0010"
+    - text: Ooh.
+      wall: "#b8001f"
+      word: "#f7a8b8"
+      ink: "#ffe3e8"
+    - text: Again.
+      wall: "#ff7a3d"
+      word: "#6b0a1c"
+      ink: "#4a0a10"
+    - text: Easy, tiger.
+      wall: "#4a0a24"
+      word: "#ff6f7d"
+      ink: "#ffd9de"
+
+# The last stop of the 3D tour. This is a promise to your customers, so keep it
+# true to how you actually pack and post.
+box:
+  name: Hush
+  title: This is all your neighbours see
+  text: Plain brown box. No logo, no product names on the label, nothing that rattles.
+  wall: "#d6c6ae"
+  word: "#bfa988"
+  ink: "#35260f"
+
+shop:
+  title: The whole lot
+
+care:
+  title: What goes with what
+  intro: The wrong lube can wreck a good toy, or a condom. If you only remember one thing, water-based is safe with everything here.
+  columns: [Silicone toys, Latex condoms, Glass and metal]
+  rows:
+    - name: Water-based
+      note: Slip
+      cells:
+        - { ok: "yes", text: "Yes" }
+        - { ok: "yes", text: "Yes" }
+        - { ok: "yes", text: "Yes" }
+    - name: Silicone-based
+      cells:
+        - { ok: "no", text: "No. It can damage the surface" }
+        - { ok: "yes", text: "Yes" }
+        - { ok: "yes", text: "Yes" }
+    - name: Oil-based
+      note: Drip, once melted
+      cells:
+        - { ok: "ask", text: "Check the toy's leaflet" }
+        - { ok: "no", text: "Never. Oil weakens latex" }
+        - { ok: "yes", text: "Yes, but wash well" }
+
+bag:
+  title: Your bag
+  empty: Nothing in here yet.
+  # Shown above the order button. Say what really happens next.
+  note: You don't pay here. We'll reply to sort out delivery and payment.
+  # Shown to customers until you add your email at the top.
+  closed: We're not taking orders just yet. Come back soon.
+
+footer:
+  line: For adults only.

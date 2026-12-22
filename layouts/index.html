@@ -1,0 +1,90 @@
+{{ define "main" }}
+{{- $shop := site.Data.shop -}}
+{{- $products := site.Data.products -}}
+{{- $hero := index $shop.hero.words 0 -}}
+{{- $boxAct := add (len $products) 1 -}}
+{{ partial "gate.html" . }}
+<a class="skip" href="#shop">Skip to the shop</a>
+
+<button class="bag-button" type="button" data-bag-open>
+  Bag <span class="bag-count" data-bag-count aria-hidden="true">0</span><span class="vh" data-bag-count-words></span>
+</button>
+
+<main>
+  <div class="show" data-show>
+    <canvas class="stage" aria-hidden="true" data-stage></canvas>
+    <header class="top">
+      <a class="logo" href="#top">{{ $shop.name }}</a>
+      <nav aria-label="Main">
+        <a href="#shop">Shop</a>
+        <a href="#care">Lube guide</a>
+      </nav>
+    </header>
+
+    <section class="act hero" id="top" data-act="0" style="{{ partial "world.html" $hero }}">
+      <div class="pin">
+        <h1 class="giant phrase">{{ $hero.text }}</h1>
+        <div class="panel" data-panel>
+          <div class="about">
+            <p class="lede">{{ $shop.hero.lede }}</p>
+            <p class="hero-links">
+              <a class="button" href="#shop">{{ $shop.hero.button }}</a>
+              <button class="button poke" type="button" data-poke>Touch it</button>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {{ range $i, $p := $products }}{{ partial "act.html" (dict "product" $p "index" (add $i 1)) }}{{ end }}
+
+    <section class="act parcel" id="box" data-act="{{ $boxAct }}" style="{{ partial "world.html" $shop.box }}">
+      <div class="pin">
+        <p class="giant" style="{{ printf "--letters:%d" (len $shop.box.name) | safeCSS }}" aria-hidden="true">{{ $shop.box.name | lower }}</p>
+        <div class="panel" data-panel>
+          <div class="about">
+            <h2 class="title">{{ $shop.box.title }}</h2>
+            <p>{{ $shop.box.text }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="shop" id="shop">
+    <h2 class="title">{{ $shop.shop.title }}</h2>
+    <ul class="tiles">
+      {{ range $products }}{{ partial "tile.html" . }}{{ end }}
+    </ul>
+  </section>
+
+  {{ partial "care.html" . }}
+</main>
+
+<footer class="end">
+  <p>{{ $shop.footer.line }}</p>
+  <ul>
+    {{ with $shop.orders.email }}<li><a href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}
+    <li><a href="#top">Back to the top</a></li>
+  </ul>
+  <p class="end-name" style="{{ printf "--letters:%d" (len $shop.name) | safeCSS }}" aria-hidden="true">{{ $shop.name }}</p>
+</footer>
+
+{{ partial "bag.html" . }}
+<p class="vh" role="status" data-say></p>
+
+{{- $build := dict "minify" true "target" "es2022" "format" "esm" -}}
+{{- $stage := resources.Get "js/stage/index.js" | js.Build (merge $build (dict "targetPath" "js/stage.js")) | fingerprint -}}
+{{- $main := resources.Get "js/main.js" | js.Build (merge $build (dict "targetPath" "js/main.js")) | fingerprint -}}
+{{- $data := dict
+  "stage" $stage.RelPermalink
+  "name" $shop.name
+  "hero" $shop.hero.words
+  "box" $shop.box
+  "currency" $shop.currency
+  "orders" $shop.orders
+  "products" $products
+}}
+<script type="application/json" id="shop-data">{{ $data | jsonify | safeJS }}</script>
+<script type="module" src="{{ $main.RelPermalink }}" integrity="{{ $main.Data.Integrity }}" onerror="document.documentElement.classList.remove('js')"></script>
+{{ end }}

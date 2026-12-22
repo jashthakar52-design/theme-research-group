@@ -1,0 +1,10 @@
+{{- $paths := dict
+  "yes" "M4.5 12.5l5 5 10-11"
+  "no" "M6 6l12 12M18 6L6 18"
+  "ask" "M8 8.6a4 4 0 1 1 5.9 3.5c-1.3.7-1.9 1.4-1.9 2.9M12 19v.01"
+  "close" "M5 5l14 14M19 5L5 19"
+  "plus" "M12 5v14M5 12h14"
+  "minus" "M5 12h14"
+-}}
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ index $paths . }}"/></svg>
+{{- "" -}}
