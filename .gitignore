@@ -7,3 +7,9 @@ public/
 assets/jsconfig.json
 
 .hugo_build.lock
+
+# Android build outputs and generated web assets
+android/.gradle/
+android/app/build/
+android/app/src/main/assets/www/
+android/local.properties
