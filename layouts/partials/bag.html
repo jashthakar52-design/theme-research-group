@@ -1,0 +1,34 @@
+{{- $shop := site.Data.shop -}}
+<dialog class="bag" aria-labelledby="bag-title" data-bag>
+  <div class="bag-inside">
+    <header>
+      <h2 class="title" id="bag-title">{{ $shop.bag.title }}</h2>
+      <button class="round" type="button" data-bag-close aria-label="Close bag">{{ partial "icon.html" "close" }}</button>
+    </header>
+    <p class="bag-empty" data-bag-empty>{{ $shop.bag.empty }}</p>
+    <ul data-bag-lines></ul>
+    <footer data-bag-foot hidden>
+      <p class="bag-total"><span>Total</span> <span data-bag-total></span></p>
+      {{ if $shop.orders.email }}
+      <p>{{ $shop.bag.note }}</p>
+      <a class="button" data-order>Order by email</a>
+      <button class="quiet" type="button" data-copy>Copy the order instead</button>
+      {{ else }}
+      <p>{{ $shop.bag.closed }}</p>
+      {{ if hugo.IsDevelopment }}<p class="owner">Only you can see this. To switch ordering on, add your email under <code>orders</code> in <code>data/shop.yaml</code>.</p>{{ end }}
+      {{ end }}
+    </footer>
+  </div>
+  <template data-bag-line>
+    <li>
+      <span class="chip"></span>
+      <p><strong></strong> <span class="bag-colour"></span></p>
+      <p class="line-price"></p>
+      <div class="count">
+        <button class="round" type="button" data-less>{{ partial "icon.html" "minus" }}</button>
+        <output></output>
+        <button class="round" type="button" data-more>{{ partial "icon.html" "plus" }}</button>
+      </div>
+    </li>
+  </template>
+</dialog>

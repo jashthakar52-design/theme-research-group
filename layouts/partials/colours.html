@@ -1,0 +1,15 @@
+{{- /* Colour picker. Only shown when there's a choice. */ -}}
+{{- $p := .product -}}
+{{- if gt (len $p.colours) 1 }}
+<fieldset class="colours">
+  <legend class="vh">Colour</legend>
+  {{- range $i, $c := $p.colours }}
+  <label title="{{ $c.name }}">
+    <input type="radio" name="{{ $p.id }}-colour" value="{{ $i }}" data-colour="{{ $p.id }}"{{ if eq $i 0 }} checked{{ end }}>
+    <span class="swatch" style="{{ printf "--swatch:%s" $c.body | safeCSS }}"></span>
+    <span class="vh">{{ $c.name }}</span>
+  </label>
+  {{- end }}
+</fieldset>
+<p class="colour-name" data-colour-name="{{ $p.id }}" aria-hidden="true">{{ (index $p.colours 0).name }}</p>
+{{- end }}

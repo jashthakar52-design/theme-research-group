@@ -1,0 +1,32 @@
+{{- /* One product's turn on the stage. */ -}}
+{{- $p := .product -}}
+<section class="act" id="{{ $p.id }}" data-act="{{ .index }}" style="{{ partial "world.html" (index $p.colours 0) }}">
+  <div class="pin">
+    <p class="giant" style="{{ printf "--letters:%d" (len $p.name) | safeCSS }}" aria-hidden="true">{{ $p.name | lower }}</p>
+    <div class="panel" data-panel>
+      <div class="about">
+        <h2><span class="name">{{ $p.name }}</span> <span class="kind">{{ $p.kind }}</span></h2>
+        <p>{{ $p.text }}</p>
+        {{ with $p.details }}<ul class="facts">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+      </div>
+      {{ with $p.rhythms }}
+      <div class="feel" role="group" aria-label="Vibration patterns for {{ $p.name }}">
+        <p class="feel-title" data-feel>Try a rhythm</p>
+        <div class="rhythms">
+          {{ range $i, $r := . }}
+          <button class="rhythm" type="button" aria-pressed="false" data-rhythm="{{ $i }}" data-product="{{ $p.id }}">
+            <span class="beat" aria-hidden="true">{{ range $r.beat }}<i style="{{ printf "flex-grow:%d" . | safeCSS }}"></i>{{ end }}<b></b></span>
+            {{ $r.name }}
+          </button>
+          {{ end }}
+        </div>
+      </div>
+      {{ end }}
+      <div class="buy">
+        <p class="price">{{ partial "price.html" $p.price }}</p>
+        {{ partial "colours.html" (dict "product" $p) }}
+        <button class="button" type="button" data-add="{{ $p.id }}">Add to bag</button>
+      </div>
+    </div>
+  </div>
+</section>

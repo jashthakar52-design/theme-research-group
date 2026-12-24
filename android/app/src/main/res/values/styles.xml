@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.Oomph" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/wall</item>
+        <item name="android:statusBarColor">@color/wall</item>
+        <item name="android:navigationBarColor">@color/wall</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

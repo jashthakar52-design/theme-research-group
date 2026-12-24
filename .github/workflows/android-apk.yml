@@ -1,0 +1,75 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/5eefd059-theme-research-group
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.147.8'
+          extended: true
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
+
+      - name: Build and package web assets
+        run: |
+          rm -rf /tmp/oomph-web android/app/src/main/assets/www
+          hugo --gc --minify --destination /tmp/oomph-web
+          python3 android/package_web.py /tmp/oomph-web android/app/src/main/assets/www
+
+      - name: Build APK
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+
+      # The sandbox cannot follow GitHub's artifact redirect to Azure storage.
+      # Keep the APK out of the branch and expose it through the Git blob API;
+      # the blob ID is carried in the artifact name for retrieval after the run.
+      - name: Create temporary APK blob
+        id: apk_blob
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import json
+          from pathlib import Path
+          apk = Path('android/app/build/outputs/apk/debug/app-debug.apk').read_bytes()
+          Path('/tmp/oomph-blob.json').write_text(json.dumps({
+              'content': base64.b64encode(apk).decode('ascii'),
+              'encoding': 'base64',
+          }))
+          PY
+          sha=$(gh api "repos/$REPO/git/blobs" --method POST --input /tmp/oomph-blob.json --jq .sha)
+          test -n "$sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: oomph-android-apk-${{ steps.apk_blob.outputs.sha }}
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14

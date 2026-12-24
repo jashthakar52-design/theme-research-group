@@ -1,0 +1,25 @@
+{{- $care := site.Data.shop.care -}}
+<section class="care" id="care">
+  <div class="care-intro">
+    <h2 class="title">{{ $care.title }}</h2>
+    <p>{{ $care.intro }}</p>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col"><span class="vh">Type of lube</span></th>
+        {{ range $care.columns }}<th scope="col">{{ . }}</th>{{ end }}
+      </tr>
+    </thead>
+    <tbody>
+      {{ range $care.rows }}
+      <tr>
+        <th scope="row">{{ .name }}{{ with .note }} <span>{{ . }}</span>{{ end }}</th>
+        {{ range $i, $cell := .cells }}
+        <td data-column="{{ index $care.columns $i }}" class="{{ $cell.ok }}">{{ partial "icon.html" $cell.ok }}<span>{{ $cell.text }}</span></td>
+        {{ end }}
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+</section>

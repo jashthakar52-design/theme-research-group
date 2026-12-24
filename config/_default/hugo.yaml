@@ -3,7 +3,7 @@
 # Hugo Documentation: https://gohugo.io/getting-started/configuration/#all-configuration-settings
 # This file is formatted using YAML syntax - learn more at https://learnxinyminutes.com/docs/yaml/
 
-title: Wowchemy Research Group # Website name
+title: Oomph # Fallback title. The shop's name lives in data/shop.yaml
 baseURL: 'https://example.com/' # Website URL
 
 ############################
@@ -18,6 +18,11 @@ removePathAccents: true
 ############################
 ## ADVANCED
 ############################
+
+# The shop reads its pages from `pages/`. The research-group demo in `content/`
+# is still in the repo but is not published.
+contentDir: pages
+disableKinds: [taxonomy, term, RSS]
 
 enableGitInfo: false
 summaryLength: 30
@@ -34,8 +39,8 @@ permalinks:
   publication_types: '/publication-type/:slug/'
 disableAliases: true
 outputs:
-  home: [HTML, RSS, JSON, WebAppManifest, headers, redirects]
-  section: [HTML, RSS]
+  home: [HTML]
+  section: [HTML]
 imaging:
   resampleFilter: lanczos
   quality: 75

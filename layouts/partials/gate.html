@@ -1,0 +1,17 @@
+{{- $gate := site.Data.shop.gate -}}
+<dialog class="gate" aria-labelledby="gate-question" data-gate>
+  <div class="gate-side" data-gate-ask>
+    <p class="gate-name">{{ site.Data.shop.name }}</p>
+    <h2 id="gate-question" tabindex="-1" autofocus>{{ $gate.question }}</h2>
+    <div class="gate-answers">
+      <button class="button" type="button" data-gate-yes>{{ $gate.yes }}</button>
+      <button class="quiet" type="button" data-gate-no>{{ $gate.no }}</button>
+    </div>
+  </div>
+  <div class="gate-side" data-gate-refused hidden>
+    <p class="gate-refused" tabindex="-1">{{ $gate.refused }}</p>
+    <div class="gate-answers">
+      <button class="quiet" type="button" data-gate-undo>{{ $gate.undo }}</button>
+    </div>
+  </div>
+</dialog>

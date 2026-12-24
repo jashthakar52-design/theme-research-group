@@ -1,0 +1,17 @@
+{{- /* One product in the shop grid. Uses `photo` if it has one, the 3D model if not. */ -}}
+{{- $p := . -}}
+<li class="tile" data-tile="{{ $p.id }}" style="{{ partial "world.html" (index $p.colours 0) }}">
+  <a class="tile-picture" href="#{{ $p.id }}" aria-label="See {{ $p.name }} up close">
+    {{ if $p.photo -}}
+    <img src="{{ $p.photo | relURL }}" alt="" loading="lazy">
+    {{- else -}}
+    <span class="giant" style="{{ printf "--letters:%d" (len $p.name) | safeCSS }}" aria-hidden="true">{{ $p.name | lower }}</span>
+    <canvas aria-hidden="true"></canvas>
+    {{- end }}
+  </a>
+  <div class="tile-words">
+    <h3><span class="name">{{ $p.name }}</span> <span class="kind">{{ $p.kind }}</span></h3>
+    <p class="price">{{ partial "price.html" $p.price }}</p>
+    <button class="button" type="button" data-add="{{ $p.id }}" aria-label="Add {{ $p.name }} to bag">Add</button>
+  </div>
+</li>

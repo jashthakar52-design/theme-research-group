@@ -1,0 +1,4 @@
+{{- /* Main.js regroups the digits for your locale; this is what shows without it. */ -}}
+{{- $whole := eq (float .) (math.Floor (float .)) -}}
+<span data-price="{{ . }}">{{ site.Data.shop.currency.symbol }}{{ lang.FormatNumberCustom (cond $whole 0 2) . }}</span>
+{{- "" -}}
